@@ -1,0 +1,26 @@
+{
+  "name": "he-thong-bao-diem-emasi-nam-long",
+  "version": "1.0.0",
+  "description": "Website tra cứu điểm thi và xem bài làm học sinh (PDF) - EMASI Nam Long (Cloudflare Serverless)",
+  "scripts": {
+    "local": "python tools/local_server.py",
+    "sync": "python tools/sync_and_upload.py",
+    "test": "python tools/test_suite.py",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.0"
+  },
+  "keywords": [
+    "emasi",
+    "emasi-nam-long",
+    "bao-diem",
+    "tra-cuu-diem",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "cloudflare-r2"
+  ],
+  "author": "Thầy Nghĩa",
+  "license": "MIT"
+}

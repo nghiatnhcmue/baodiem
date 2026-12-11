@@ -1,0 +1,20 @@
+name = "bao-diem-emasi"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+# Biên dịch trực tiếp index.html thành text module trong Worker
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# Cấu hình Cloudflare D1 Database (Serverless SQLite)
+[[d1_databases]]
+binding = "DB"
+database_name = "bao-diem-emasi"
+database_id = "3d442a80-0492-4b64-8bbb-b007a445457b"
+
+# Cấu hình Cloudflare R2 Bucket (Lưu trữ file PDF bài thi)
+[[r2_buckets]]
+binding = "PDF_BUCKET"
+bucket_name = "bao-diem-emasi-pdf"

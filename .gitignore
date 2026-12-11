@@ -1,0 +1,26 @@
+# Thư mục build và dependencies
+node_modules/
+.wrangler/
+dist/
+
+# Thư mục Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Cơ sở dữ liệu SQLite cục bộ (được sinh tự động từ script)
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# Biến môi trường
+.env
+.env.local
+
+# Các file PDF bài thi (~49.6 MB)
+# Lưu ý: Toàn bộ file PDF được lưu trữ và phục vụ qua Cloudflare R2
+# Không commit file PDF vào Git để giữ repo nhẹ.
+PDF_TUNG_BAI/
+*.pdf
+!sample*.pdf

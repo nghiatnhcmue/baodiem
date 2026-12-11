@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Cổng Tra Cứu Điểm &amp; Bài Thi Học Sinh - EMASI Nam Long</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: {
+            'xs': '420px',
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#1d4ed8',
+              600: '#1e40af',
+              700: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Vue 3 -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      min-height: 100%;
+    }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button, a, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    [v-cloak] { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <div id="app" v-cloak class="flex flex-col min-h-screen w-full">
+
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white shadow-md border-b border-blue-800/80 sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center text-xl sm:text-2xl shadow-inner shrink-0">
+            🎓
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-blue-200 truncate">TRƯỜNG SONG NGỮ QUỐC TẾ EMASI NAM LONG</div>
+            <h1 class="text-sm sm:text-lg md:text-xl font-extrabold tracking-tight truncate">Cổng Tra Cứu Kết Quả &amp; Bài Thi</h1>
+            <div class="text-[10px] sm:text-xs text-blue-300 hidden xs:block truncate">Kiểm tra Cuối Học kỳ 1 • Môn Tin học (Khối 10, 11, 12)</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-blue-500/20 text-blue-200 border border-blue-400/30 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="hidden sm:inline">Năm học</span> 2026 - 2027
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
+
+      <!-- TRA CỨU ĐIỂM CARD (CHỌN KHỐI + HỌ TÊN HỌC SINH) -->
+      <section v-if="!studentData" class="max-w-xl mx-auto w-full my-auto animate-fade-in">
+        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+
+          <!-- TIÊU ĐỀ CARD -->
+          <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-5 sm:px-7 py-4 sm:py-5 text-white">
+            <h2 class="text-base sm:text-xl font-bold flex items-center gap-2">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+              <span>Tra Cứu Điểm &amp; Bài Thi Học Sinh</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1 leading-relaxed">Chọn Khối lớp và nhập Họ và tên học sinh để xem điểm và bài làm trực tuyến.</p>
+          </div>
+
+          <!-- FORM TRA CỨU -->
+          <form @submit.prevent="handleLookup" class="p-4 sm:p-7 space-y-4 sm:space-y-5">
+
+            <!-- TRƯỜNG 1: CHỌN KHỐI LỚP -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
+                Chọn Khối lớp
+                <span class="text-red-500">*</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <button
+                  v-for="g in ['10', '11', '12']"
+                  :key="g"
+                  type="button"
+                  @click="form.grade = g; errorMessage = ''"
+                  class="py-3 sm:py-3.5 px-3 rounded-xl border-2 font-bold text-sm sm:text-base transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                  :class="form.grade === g
+                    ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm ring-2 ring-blue-100'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'"
+                >
+                  <span>Khối {{ g }}</span>
+                  <span class="text-[10px] sm:text-[11px] font-medium" :class="form.grade === g ? 'text-blue-600' : 'text-slate-400'">
+                    Tin học {{ g }}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- TRƯỜNG 2: HỌ VÀ TÊN HỌC SINH -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 sm:mb-2">
+                Họ và tên học sinh (hoặc SBD)
+                <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="text"
+                  v-model="form.name"
+                  placeholder="Ví dụ: Đoàn Hoàng Minh, doan hoang minh, hoặc SBD..."
+                  class="w-full px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 transition-all font-medium text-slate-800 placeholder-slate-400 text-base pr-11"
+                  required
+                  autocomplete="off"
+                >
+                <div class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </div>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Hỗ trợ nhập <strong class="text-slate-700 font-semibold">có dấu hoặc không dấu</strong>, chữ hoa/thường, viết liền, đảo thứ tự tên, viết tắt hoặc tên ngắn (ví dụ: <code class="bg-slate-100 px-1 py-0.5 rounded text-blue-700 font-semibold">doan hoang minh</code>, <code class="bg-slate-100 px-1 py-0.5 rounded text-blue-700 font-semibold">Hoàng Minh</code>).
+              </p>
+            </div>
+
+            <!-- THÔNG BÁO LỖI -->
+            <div v-if="errorMessage" class="p-3.5 sm:p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-start gap-2.5 sm:gap-3 animate-fade-in">
+              <svg class="w-5 h-5 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <div>
+                <div class="font-semibold">Không tìm thấy kết quả</div>
+                <div class="text-[11px] sm:text-xs mt-0.5">{{ errorMessage }}</div>
+              </div>
+            </div>
+
+            <!-- NÚT TRA CỨU ĐIỂM -->
+            <button
+              type="submit"
+              :disabled="isLoading"
+              class="w-full py-3.5 sm:py-4 px-4 sm:px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <svg v-if="isLoading" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white shrink-0" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>{{ isLoading ? 'Đang tìm kiếm dữ liệu...' : 'Xem Điểm & Bài Làm' }}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- KẾT QUẢ TRA CỨU (KHI ĐÃ TÌM THẤY HỌC SINH) -->
+      <section v-else class="space-y-4 sm:space-y-6 animate-fade-in">
+
+        <!-- THÔNG TIN HỌC SINH (BANNER) -->
+        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/90 p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0 w-full md:w-auto">
+            <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0">
+              {{ getInitials(studentData.full_name) }}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 uppercase tracking-tight break-words">
+                  {{ studentData.full_name }}
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 whitespace-nowrap">
+                  Lớp {{ studentData.class_name }}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                  Khối {{ studentData.grade }}
+                </span>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span>Mã bài / SBD: <strong class="text-blue-700 font-bold text-sm sm:text-base">{{ studentData.student_id }}</strong></span>
+                <span v-if="studentData.dob">Ngày sinh: <strong class="text-slate-700 font-semibold">{{ studentData.dob }}</strong></span>
+                <span v-if="studentData.gender">Giới tính: <strong class="text-slate-700 font-semibold">{{ studentData.gender }}</strong></span>
+                <span v-if="studentData.email" class="inline-flex items-center gap-1 text-blue-600 font-medium">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                  <span>{{ studentData.email }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            @click="resetLookup"
+            class="w-full md:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer self-stretch md:self-auto"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            <span>Tra cứu học sinh khác</span>
+          </button>
+        </div>
+
+        <!-- THANH CHỌN MÔN HỌC (SUBJECT SELECTOR) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 pt-1 border-b border-slate-200 scrollbar-none -mx-3 px-3 sm:mx-0 sm:px-0">
+          <button
+            v-for="sub in scoreList"
+            :key="sub.id"
+            @click="selectedSubjectId = sub.subject_id"
+            class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-sm"
+            :class="selectedSubjectId === sub.subject_id
+              ? 'bg-blue-600 text-white shadow-blue-500/30'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'"
+          >
+            <span>📚 {{ sub.subject_name }}</span>
+            <span
+              v-if="sub.total_score >= 0"
+              class="px-2 py-0.5 rounded-full text-xs font-extrabold"
+              :class="selectedSubjectId === sub.subject_id ? 'bg-white/20 text-white' : 'bg-blue-50 text-blue-700'"
+            >
+              {{ sub.total_score }}đ
+            </span>
+          </button>
+        </div>
+
+        <!-- CHI TIẾT ĐIỂM SỐ CỦA MÔN ĐƯỢC CHỌN -->
+        <div v-if="currentScore" class="space-y-4 sm:space-y-6">
+          <div class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-100">
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-blue-600">{{ currentScore.exam_title }}</div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 truncate">
+                  Môn: {{ currentScore.subject_name }}
+                </h3>
+                <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span v-if="currentScore.exam_code">Mã đề: <strong class="text-slate-700">{{ currentScore.exam_code }}</strong></span>
+                  <span v-if="currentScore.total_questions > 0">Số câu đúng hoàn toàn: <strong class="text-slate-700">{{ currentScore.correct_count }} / {{ currentScore.total_questions }} câu</strong></span>
+                </div>
+              </div>
+
+              <!-- ĐIỂM TỔNG KẾT VÀ XẾP LOẠI -->
+              <div class="flex items-center justify-between sm:justify-end gap-4 bg-slate-50 border border-slate-200/70 rounded-2xl px-5 py-3 w-full md:w-auto shrink-0">
+                <div class="text-left sm:text-right">
+                  <div class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wide">Điểm Tổng Kết</div>
+                  <div class="text-xs sm:text-sm font-bold" :class="getRatingColor(currentScore.total_score)">
+                    {{ getRatingText(currentScore.total_score) }}
+                  </div>
+                </div>
+                <div class="text-4xl sm:text-5xl font-black tracking-tight" :class="getScoreColor(currentScore.total_score)">
+                  {{ currentScore.total_score >= 0 ? currentScore.total_score.toFixed(2).replace(/\.00$/, '') : 'Vắng' }}
+                </div>
+              </div>
+            </div>
+
+            <!-- PHÂN TÍCH ĐIỂM THEO CẤU TRÚC ĐỀ THI -->
+            <div
+              class="grid grid-cols-1 gap-3 sm:gap-4 pt-5 sm:pt-6"
+              :class="hasPart3 ? 'md:grid-cols-3' : 'md:grid-cols-2'"
+            >
+              <!-- Phần I -->
+              <div class="bg-gradient-to-br from-blue-50/60 to-white p-4 sm:p-5 rounded-2xl border border-blue-100/80 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-blue-800 uppercase tracking-wide">Phần I</div>
+                  <div class="text-sm font-bold text-slate-800 mt-0.5">Trắc nghiệm nhiều lựa chọn</div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-blue-700">
+                    {{ currentScore.part1_score !== null ? currentScore.part1_score : '-' }}
+                    <span class="text-xs font-normal text-slate-500">{{ hasPart3 ? 'điểm' : '/ 6 điểm' }}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">{{ hasPart3 ? '4 phương án chọn 1' : '24 câu × 0.25đ' }}</div>
+                </div>
+              </div>
+
+              <!-- Phần II -->
+              <div class="bg-gradient-to-br from-indigo-50/60 to-white p-4 sm:p-5 rounded-2xl border border-indigo-100/80 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-indigo-800 uppercase tracking-wide">Phần II</div>
+                  <div class="text-sm font-bold text-slate-800 mt-0.5">Trắc nghiệm Đúng / Sai</div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-indigo-700">
+                    {{ currentScore.part2_score !== null ? currentScore.part2_score : '-' }}
+                    <span class="text-xs font-normal text-slate-500">{{ hasPart3 ? 'điểm' : '/ 4 điểm' }}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">{{ hasPart3 ? '4 ý mỗi câu hỏi' : '4 câu × 1.0đ' }}</div>
+                </div>
+              </div>
+
+              <!-- Phần III (chỉ hiện nếu kỳ thi có Phần III) -->
+              <div v-if="hasPart3" class="bg-gradient-to-br from-emerald-50/60 to-white p-4 sm:p-5 rounded-2xl border border-emerald-100/80 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-emerald-800 uppercase tracking-wide">Phần III</div>
+                  <div class="text-sm font-bold text-slate-800 mt-0.5">Câu hỏi Trả lời ngắn</div>
+                </div>
+                <div class="mt-3">
+                  <div class="text-2xl font-extrabold text-emerald-700">
+                    {{ currentScore.part3_score !== null ? currentScore.part3_score : '-' }} <span class="text-xs font-normal text-slate-500">điểm</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Điền đáp án số</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ghi chú nếu có trạng thái đặc biệt -->
+            <div v-if="currentScore.status && currentScore.status !== 'VALID' && currentScore.status !== 'REPLACED'"
+                 class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+              <strong>Ghi chú từ hội đồng chấm:</strong> {{ currentScore.status }}
+              <span v-if="currentScore.review_reason"> - {{ currentScore.review_reason }}</span>
+            </div>
+          </div>
+
+          <!-- KHUNG XEM BÀI THI PDF ĐÃ CHẤM -->
+          <div class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <div class="bg-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">📄</span>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-slate-900 text-sm sm:text-base truncate">File Bài Thi Đã Chấm (Bản Quét)</h4>
+                  <p class="text-[11px] sm:text-xs text-slate-500 truncate">Xem trực tiếp các câu đúng/sai được chấm trên bài làm</p>
+                </div>
+              </div>
+
+              <!-- NÚT THAO TÁC VỚI PDF -->
+              <div v-if="currentScore.pdf_url" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  @click="isFullscreenPdf = true"
+                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  title="Phóng to toàn màn hình bài thi"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                  <span class="whitespace-nowrap">Toàn màn hình</span>
+                </button>
+                <a
+                  :href="currentScore.pdf_url"
+                  target="_blank"
+                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+                  title="Mở tab mới"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  <span class="whitespace-nowrap">Mở tab mới</span>
+                </a>
+                <a
+                  :href="currentScore.pdf_url"
+                  :download="`BaiThi_${currentScore.subject_code}_${studentData.student_id}.pdf`"
+                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+                  title="Tải file PDF bài thi"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                  <span class="whitespace-nowrap">Tải PDF</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- NỘI DUNG PDF HOẶC THÔNG BÁO -->
+            <div class="p-3 sm:p-6 bg-slate-200/50">
+              <div v-if="currentScore.pdf_url" class="w-full">
+                <div class="rounded-xl sm:rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-white">
+                  <iframe
+                    :src="currentScore.pdf_url"
+                    class="w-full h-[55vh] min-h-[440px] sm:h-[70vh] sm:min-h-[650px] lg:h-[78vh] lg:min-h-[720px] border-none"
+                    title="Bài thi học sinh"
+                  ></iframe>
+                </div>
+
+                <!-- Nút hỗ trợ xem trên điện thoại -->
+                <div class="mt-3 text-center sm:hidden flex flex-col gap-2">
+                  <button
+                    type="button"
+                    @click="isFullscreenPdf = true"
+                    class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>🔍</span> Phóng to toàn màn hình bài thi
+                  </button>
+                  <a
+                    :href="currentScore.pdf_url"
+                    target="_blank"
+                    class="w-full py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs shadow-sm flex items-center justify-center gap-2"
+                  >
+                    <span>↗️</span> Mở trong tab mới (xem bằng trình đọc PDF của máy)
+                  </a>
+                </div>
+              </div>
+
+              <!-- THÔNG BÁO NẾU KHÔNG CÓ FILE PDF -->
+              <div v-else class="text-center py-12 sm:py-16 px-4">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-200 text-slate-400 mx-auto flex items-center justify-center text-2xl sm:text-3xl mb-3">
+                  📂
+                </div>
+                <h5 class="text-base font-bold text-slate-700">Chưa có file bài thi trực tuyến</h5>
+                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                  Học sinh có thể thuộc diện vắng thi hoặc bài làm đang trong quá trình xử lý lưu trữ.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- MODAL XEM TOÀN MÀN HÌNH BÀI THI PDF -->
+    <div v-if="isFullscreenPdf && currentScore && currentScore.pdf_url"
+         class="fixed inset-0 z-50 bg-black/90 flex flex-col animate-fade-in backdrop-blur-sm">
+      <div class="bg-slate-900/95 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800 gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">📄</span>
+          <div class="min-w-0">
+            <h4 class="font-bold text-sm sm:text-base truncate">{{ studentData.full_name }} • {{ currentScore.subject_name }}</h4>
+            <p class="text-xs text-slate-400 truncate">Lớp: {{ studentData.class_name }} | Điểm: {{ currentScore.total_score }}đ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            :href="currentScore.pdf_url"
+            target="_blank"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-all"
+            title="Mở trong tab mới"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            <span class="hidden sm:inline">Mở tab mới</span>
+          </a>
+          <a
+            :href="currentScore.pdf_url"
+            :download="`BaiThi_${currentScore.subject_code}_${studentData.student_id}.pdf`"
+            class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-1.5 transition-all"
+            title="Tải bài thi"
+          >
+            <svg class="w-4 h-4 fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <span class="hidden sm:inline">Tải PDF</span>
+          </a>
+          <button
+            type="button"
+            @click="isFullscreenPdf = false"
+            class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white flex items-center gap-1 transition-all cursor-pointer"
+          >
+            ✕ <span>Đóng</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex-grow w-full h-[calc(100vh-56px)] bg-slate-800 overflow-hidden">
+        <iframe
+          :src="currentScore.pdf_url"
+          class="w-full h-full border-none"
+          title="Toàn màn hình bài thi"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- FOOTER CHÍNH THỨC -->
+    <footer class="mt-auto bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 space-y-1.5">
+        <p class="font-bold text-slate-100 uppercase tracking-wide text-xs sm:text-sm">TRƯỜNG SONG NGỮ QUỐC TẾ EMASI NAM LONG</p>
+        <p class="text-slate-400 text-[11px] sm:text-xs">Cổng Tra Cứu Kết Quả &amp; Bài Thi Trực Tuyến • Môn Tin học</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VUE APPLICATION LOGIC -->
+  <script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+      setup() {
+        const form = ref({
+          grade: '12',
+          name: ''
+        });
+
+        const isFullscreenPdf = ref(false);
+        const isLoading = ref(false);
+        const errorMessage = ref('');
+        const studentData = ref(null);
+        const scoreList = ref([]);
+        const selectedSubjectId = ref(null);
+
+        const handleLookup = async () => {
+          errorMessage.value = '';
+          const name = form.value.name.trim();
+          const grade = form.value.grade;
+
+          if (!grade) {
+            errorMessage.value = 'Vui lòng chọn Khối lớp (Khối 10, 11 hoặc 12).';
+            return;
+          }
+          if (!name) {
+            errorMessage.value = 'Vui lòng nhập Họ và tên học sinh hoặc Số báo danh.';
+            return;
+          }
+
+          isLoading.value = true;
+          try {
+            const resp = await fetch('/api/lookup', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                grade: grade
+              })
+            });
+
+            const data = await resp.json();
+            if (!resp.ok || !data.success) {
+              errorMessage.value = data.error || 'Không tìm thấy dữ liệu. Vui lòng kiểm tra lại thông tin!';
+              return;
+            }
+
+            studentData.value = data.student;
+            scoreList.value = data.scores || [];
+
+            if (scoreList.value.length > 0) {
+              selectedSubjectId.value = scoreList.value[0].subject_id;
+            }
+          } catch (err) {
+            errorMessage.value = 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau!';
+            console.error(err);
+          } finally {
+            isLoading.value = false;
+          }
+        };
+
+        const currentScore = computed(() => {
+          if (!scoreList.value || scoreList.value.length === 0) return null;
+          return scoreList.value.find(s => s.subject_id === selectedSubjectId.value) || scoreList.value[0];
+        });
+
+        const hasPart3 = computed(() => {
+          return currentScore.value && currentScore.value.part3_score !== null && currentScore.value.part3_score !== undefined;
+        });
+
+        const resetLookup = () => {
+          studentData.value = null;
+          scoreList.value = [];
+          selectedSubjectId.value = null;
+          errorMessage.value = '';
+          form.value.name = '';
+          isFullscreenPdf.value = false;
+        };
+
+        const getInitials = (name) => {
+          if (!name) return 'HS';
+          const parts = name.trim().split(/\s+/);
+          if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+          return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        };
+
+        const getScoreColor = (score) => {
+          if (score === null || score < 0) return 'text-slate-500';
+          if (score >= 8.0) return 'text-emerald-600';
+          if (score >= 6.5) return 'text-blue-600';
+          if (score >= 5.0) return 'text-amber-600';
+          return 'text-rose-600';
+        };
+
+        const getRatingColor = (score) => {
+          if (score === null || score < 0) return 'text-slate-400';
+          if (score >= 8.0) return 'text-emerald-600';
+          if (score >= 6.5) return 'text-blue-600';
+          if (score >= 5.0) return 'text-amber-600';
+          return 'text-rose-600';
+        };
+
+        const getRatingText = (score) => {
+          if (score === null || score < 0) return 'Chưa có điểm';
+          if (score >= 9.0) return 'Xuất sắc';
+          if (score >= 8.0) return 'Giỏi';
+          if (score >= 6.5) return 'Khá';
+          if (score >= 5.0) return 'Đạt';
+          return 'Cần cố gắng';
+        };
+
+        const handleKeydown = (e) => {
+          if (e.key === 'Escape' && isFullscreenPdf.value) {
+            isFullscreenPdf.value = false;
+          }
+        };
+
+        // Hỗ trợ URL params: ?name=Doan Hoang Minh&grade=12 (hoặc ten, hoten, khoi)
+        onMounted(() => {
+          window.addEventListener('keydown', handleKeydown);
+
+          const urlParams = new URLSearchParams(window.location.search);
+          const name = urlParams.get('name') || urlParams.get('ten') || urlParams.get('hoten') || urlParams.get('id');
+          const grade = urlParams.get('grade') || urlParams.get('khoi');
+
+          if (grade && ['10', '11', '12'].includes(grade.replace(/\D/g, ''))) {
+            form.value.grade = grade.replace(/\D/g, '');
+          }
+          if (name && form.value.grade) {
+            form.value.name = name;
+            handleLookup();
+          }
+        });
+
+        return {
+          form,
+          isFullscreenPdf,
+          isLoading,
+          errorMessage,
+          studentData,
+          scoreList,
+          selectedSubjectId,
+          currentScore,
+          hasPart3,
+          handleLookup,
+          resetLookup,
+          getInitials,
+          getScoreColor,
+          getRatingColor,
+          getRatingText
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
