@@ -36,7 +36,7 @@ export async function onRequestGet(context) {
     headers.set("etag", object.httpEtag);
     headers.set("Content-Type", "application/pdf");
     headers.set("Content-Disposition", `inline; filename="${fileName}"`);
-    headers.set("Cache-Control", "public, max-age=86400");
+    headers.set("Cache-Control", "public, max-age=60, must-revalidate");
     headers.set("Access-Control-Allow-Origin", "*");
 
     return new Response(object.body, {

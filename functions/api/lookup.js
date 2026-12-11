@@ -4,6 +4,8 @@
 // Hỗ trợ nhập Họ và tên (mọi định dạng dấu/hoa thường/đảo từ/viết tắt) + Khối lớp
 // ====================================================================
 
+const PDF_VERSION = "20261211-2";
+
 function normalizeVn(str) {
   if (!str) return "";
   return String(str)
@@ -297,7 +299,7 @@ export async function onRequestPost(context) {
 
     const scores = (subRows || []).map((r) => ({
       ...r,
-      pdf_url: r.pdf_key ? `/api/pdf/${r.pdf_key}` : null,
+      pdf_url: r.pdf_key ? `/api/pdf/${r.pdf_key}?v=${PDF_VERSION}` : null,
     }));
 
     return new Response(

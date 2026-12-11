@@ -1,240 +1,240 @@
 {
-  "generated_at": "1796964826.5239568",
+  "generated_at": "1796967533.6781101",
   "total_pdfs": 39,
   "files": {
     "EMASI-P26": {
       "sbd": "EMASI-P26",
-      "relative_path": "PDF_TUNG_BAI/Khoi10/10/TIN10/EMASI-P26_NguyenBaoNgoc_TIN10_1002.pdf",
-      "file_name": "EMASI-P26_NguyenBaoNgoc_TIN10_1002.pdf",
-      "size_bytes": 1329987
+      "relative_path": "PDF_TUNG_BAI/Khoi10/10/TIN10/EMASI-P26_NguyenBaoNgoc_TIN10_1001.pdf",
+      "file_name": "EMASI-P26_NguyenBaoNgoc_TIN10_1001.pdf",
+      "size_bytes": 1330100
     },
     "EMASI-P30": {
       "sbd": "EMASI-P30",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10/TIN10/EMASI-P30_PhanBaoKhanh_TIN10_1002.pdf",
       "file_name": "EMASI-P30_PhanBaoKhanh_TIN10_1002.pdf",
-      "size_bytes": 1333087
+      "size_bytes": 1333193
     },
     "EMASI-P31": {
       "sbd": "EMASI-P31",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10/TIN10/EMASI-P31_LeHoangTrieu_TIN10_1001.pdf",
       "file_name": "EMASI-P31_LeHoangTrieu_TIN10_1001.pdf",
-      "size_bytes": 1337553
+      "size_bytes": 1337670
     },
     "EMASI-P37": {
       "sbd": "EMASI-P37",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10/TIN10/EMASI-P37_PhanKhangMinh_TIN10_1001.pdf",
       "file_name": "EMASI-P37_PhanKhangMinh_TIN10_1001.pdf",
-      "size_bytes": 1328721
+      "size_bytes": 1328828
     },
     "EMASI-P25": {
       "sbd": "EMASI-P25",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10E/TIN10/EMASI-P25_TranThienBach_TIN10_1002.pdf",
       "file_name": "EMASI-P25_TranThienBach_TIN10_1002.pdf",
-      "size_bytes": 1331652
+      "size_bytes": 1331757
     },
     "EMASI-P27": {
       "sbd": "EMASI-P27",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10E/TIN10/EMASI-P27_NguyenLeAnhTho_TIN10_1003.pdf",
       "file_name": "EMASI-P27_NguyenLeAnhTho_TIN10_1003.pdf",
-      "size_bytes": 1332179
+      "size_bytes": 1332288
     },
     "EMASI-P28": {
       "sbd": "EMASI-P28",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10E/TIN10/EMASI-P28_NguyenBaThucDoan_TIN10_1003.pdf",
       "file_name": "EMASI-P28_NguyenBaThucDoan_TIN10_1003.pdf",
-      "size_bytes": 1336598
+      "size_bytes": 1336689
     },
     "EMASI-P29": {
       "sbd": "EMASI-P29",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10E/TIN10/EMASI-P29_VuGiangNguyenNgoc_TIN10_1004.pdf",
       "file_name": "EMASI-P29_VuGiangNguyenNgoc_TIN10_1004.pdf",
-      "size_bytes": 1330889
+      "size_bytes": 1330993
     },
     "EMASI-P32": {
       "sbd": "EMASI-P32",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P32_LiemMocMien_TIN10_1002.pdf",
       "file_name": "EMASI-P32_LiemMocMien_TIN10_1002.pdf",
-      "size_bytes": 1332211
+      "size_bytes": 1332268
     },
     "EMASI-P33": {
       "sbd": "EMASI-P33",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P33_NguyenDangKhoa_TIN10_1001.pdf",
       "file_name": "EMASI-P33_NguyenDangKhoa_TIN10_1001.pdf",
-      "size_bytes": 1328457
+      "size_bytes": 1328555
     },
     "EMASI-P35": {
       "sbd": "EMASI-P35",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P35_GiangAnhKhoi_TIN10_1003.pdf",
       "file_name": "EMASI-P35_GiangAnhKhoi_TIN10_1003.pdf",
-      "size_bytes": 1330248
+      "size_bytes": 1330352
     },
     "EMASI-P36": {
       "sbd": "EMASI-P36",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P36_TranDacThienPhuc_TIN10_1002.pdf",
       "file_name": "EMASI-P36_TranDacThienPhuc_TIN10_1002.pdf",
-      "size_bytes": 1333510
+      "size_bytes": 1333615
     },
     "EMASI-P38": {
       "sbd": "EMASI-P38",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P38_MacThaiMinhPhuong_TIN10_1004.pdf",
       "file_name": "EMASI-P38_MacThaiMinhPhuong_TIN10_1004.pdf",
-      "size_bytes": 1327339
+      "size_bytes": 1327430
     },
     "EMASI-P39": {
       "sbd": "EMASI-P39",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10I1/TIN10/EMASI-P39_NguyenHaiBinh_TIN10_1003.pdf",
       "file_name": "EMASI-P39_NguyenHaiBinh_TIN10_1003.pdf",
-      "size_bytes": 1329404
+      "size_bytes": 1329505
     },
     "EMASI-P34": {
       "sbd": "EMASI-P34",
       "relative_path": "PDF_TUNG_BAI/Khoi10/10IGCSE1/TIN10/EMASI-P34_BuiChauGiaHuy_TIN10_1004.pdf",
       "file_name": "EMASI-P34_BuiChauGiaHuy_TIN10_1004.pdf",
-      "size_bytes": 1333432
+      "size_bytes": 1333528
     },
     "1110": {
       "sbd": "1110",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11/TIN11/1110_HuynhNguyenTriNhan_TIN11_1103.pdf",
       "file_name": "1110_HuynhNguyenTriNhan_TIN11_1103.pdf",
-      "size_bytes": 1333837
+      "size_bytes": 1333925
     },
     "1114": {
       "sbd": "1114",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11/TIN11/1114_DoThuyVan_TIN11_1101.pdf",
       "file_name": "1114_DoThuyVan_TIN11_1101.pdf",
-      "size_bytes": 1329219
+      "size_bytes": 1329317
     },
     "EMASI-P21": {
       "sbd": "EMASI-P21",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11/TIN11/EMASI-P21_NgoMaiPhuong_TIN11_1104.pdf",
       "file_name": "EMASI-P21_NgoMaiPhuong_TIN11_1104.pdf",
-      "size_bytes": 1332793
+      "size_bytes": 1332877
     },
     "1103": {
       "sbd": "1103",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/1103_HuynhThienHa_TIN11_1103.pdf",
       "file_name": "1103_HuynhThienHa_TIN11_1103.pdf",
-      "size_bytes": 1335112
+      "size_bytes": 1335207
     },
     "1106": {
       "sbd": "1106",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/1106_LeNguyenQuocHuy_TIN11_1101.pdf",
       "file_name": "1106_LeNguyenQuocHuy_TIN11_1101.pdf",
-      "size_bytes": 1330027
+      "size_bytes": 1330118
     },
     "1108": {
       "sbd": "1108",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/1108_LeHaiKhanh_TIN11_1102.pdf",
       "file_name": "1108_LeHaiKhanh_TIN11_1102.pdf",
-      "size_bytes": 1328007
+      "size_bytes": 1328099
     },
     "1109": {
       "sbd": "1109",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/1109_LeMinhKhoi_TIN11_1102.pdf",
       "file_name": "1109_LeMinhKhoi_TIN11_1102.pdf",
-      "size_bytes": 1332249
+      "size_bytes": 1332348
     },
     "1113": {
       "sbd": "1113",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/1113_LeVinhThanh_TIN11_1102.pdf",
       "file_name": "1113_LeVinhThanh_TIN11_1102.pdf",
-      "size_bytes": 1333188
+      "size_bytes": 1333263
     },
     "EMASI-P16": {
       "sbd": "EMASI-P16",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/EMASI-P16_NguyenHuy_TIN11_1104.pdf",
       "file_name": "EMASI-P16_NguyenHuy_TIN11_1104.pdf",
-      "size_bytes": 1332007
+      "size_bytes": 1332099
     },
     "EMASI-P17": {
       "sbd": "EMASI-P17",
       "relative_path": "PDF_TUNG_BAI/Khoi11/11E/TIN11/EMASI-P17_DiGiaNhi_TIN11_1101.pdf",
       "file_name": "EMASI-P17_DiGiaNhi_TIN11_1101.pdf",
-      "size_bytes": 1329352
+      "size_bytes": 1329420
     },
     "00001412": {
       "sbd": "00001412",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/00001412_TranTuongMinh_TIN12_1201.pdf",
       "file_name": "00001412_TranTuongMinh_TIN12_1201.pdf",
-      "size_bytes": 1335707
+      "size_bytes": 1335818
     },
     "EMASI-P01": {
       "sbd": "EMASI-P01",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P01_DoanHoangMinh_TIN12_1201.pdf",
       "file_name": "EMASI-P01_DoanHoangMinh_TIN12_1201.pdf",
-      "size_bytes": 1331048
+      "size_bytes": 1331121
     },
     "EMASI-P02": {
       "sbd": "EMASI-P02",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P02_DoanVuKhanhAn_TIN12_1202.pdf",
       "file_name": "EMASI-P02_DoanVuKhanhAn_TIN12_1202.pdf",
-      "size_bytes": 1332756
+      "size_bytes": 1332833
     },
     "EMASI-P03": {
       "sbd": "EMASI-P03",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P03_NgoHuynhBaoNhu_TIN12_1203.pdf",
       "file_name": "EMASI-P03_NgoHuynhBaoNhu_TIN12_1203.pdf",
-      "size_bytes": 1332741
+      "size_bytes": 1332823
     },
     "EMASI-P04": {
       "sbd": "EMASI-P04",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P04_BuiViAn_TIN12_1204.pdf",
       "file_name": "EMASI-P04_BuiViAn_TIN12_1204.pdf",
-      "size_bytes": 1333125
+      "size_bytes": 1333206
     },
     "EMASI-P05": {
       "sbd": "EMASI-P05",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P05_HoangCaoLinhDan_TIN12_1203.pdf",
       "file_name": "EMASI-P05_HoangCaoLinhDan_TIN12_1203.pdf",
-      "size_bytes": 1331510
+      "size_bytes": 1331601
     },
     "EMASI-P06": {
       "sbd": "EMASI-P06",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P06_DoNhanKiet_TIN12_1204.pdf",
       "file_name": "EMASI-P06_DoNhanKiet_TIN12_1204.pdf",
-      "size_bytes": 1343478
+      "size_bytes": 1343550
     },
     "EMASI-P07": {
       "sbd": "EMASI-P07",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P07_NguyenThiMaiPhuong_TIN12_1202.pdf",
       "file_name": "EMASI-P07_NguyenThiMaiPhuong_TIN12_1202.pdf",
-      "size_bytes": 1333111
+      "size_bytes": 1333194
     },
     "EMASI-P08": {
       "sbd": "EMASI-P08",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P08_TranLeDanNgoc_TIN12_1204.pdf",
       "file_name": "EMASI-P08_TranLeDanNgoc_TIN12_1204.pdf",
-      "size_bytes": 1330908
+      "size_bytes": 1330994
     },
     "EMASI-P10": {
       "sbd": "EMASI-P10",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P10_HoMinhKiet_TIN12_1201.pdf",
       "file_name": "EMASI-P10_HoMinhKiet_TIN12_1201.pdf",
-      "size_bytes": 1336173
+      "size_bytes": 1336257
     },
     "EMASI-P11": {
       "sbd": "EMASI-P11",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P11_KieuChiDung_TIN12_1201.pdf",
       "file_name": "EMASI-P11_KieuChiDung_TIN12_1201.pdf",
-      "size_bytes": 1336620
+      "size_bytes": 1336696
     },
     "EMASI-P12": {
       "sbd": "EMASI-P12",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P12_NguyenBaoTran_TIN12_1202.pdf",
       "file_name": "EMASI-P12_NguyenBaoTran_TIN12_1202.pdf",
-      "size_bytes": 1333026
+      "size_bytes": 1333108
     },
     "EMASI-P13": {
       "sbd": "EMASI-P13",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P13_TruongThanhNguyen_TIN12_1203.pdf",
       "file_name": "EMASI-P13_TruongThanhNguyen_TIN12_1203.pdf",
-      "size_bytes": 1332550
+      "size_bytes": 1332622
     },
     "EMASI-P14": {
       "sbd": "EMASI-P14",
       "relative_path": "PDF_TUNG_BAI/Khoi12/12/TIN12/EMASI-P14_DaoNguyenNgocMinh_TIN12_1202.pdf",
       "file_name": "EMASI-P14_DaoNguyenNgocMinh_TIN12_1202.pdf",
-      "size_bytes": 1340061
+      "size_bytes": 1340137
     }
   }
 }

@@ -54,8 +54,10 @@ def sync_and_index_pdfs(source_pdf_dir=DEFAULT_SOURCE_PDF_DIR):
     src_dir = Path(source_pdf_dir)
     if src_dir.exists():
         copied = 0
+        src_rel_paths = set()
         for src_file in src_dir.rglob("*.pdf"):
             rel_sub = src_file.relative_to(src_dir)
+            src_rel_paths.add(rel_sub.as_posix())
             dest_file = LOCAL_PDF_DIR / rel_sub
             dest_file.parent.mkdir(parents=True, exist_ok=True)
             need_copy = (
@@ -66,8 +68,17 @@ def sync_and_index_pdfs(source_pdf_dir=DEFAULT_SOURCE_PDF_DIR):
             if need_copy:
                 shutil.copy2(src_file, dest_file)
                 copied += 1
-        if copied:
-            print(f"[*] Đã đồng bộ {copied} file PDF mới/cập nhật từ {src_dir}")
+
+        removed = 0
+        if LOCAL_PDF_DIR.exists():
+            for existing in list(LOCAL_PDF_DIR.rglob("*.pdf")):
+                rel_local = existing.relative_to(LOCAL_PDF_DIR).as_posix()
+                if rel_local not in src_rel_paths:
+                    existing.unlink()
+                    removed += 1
+
+        if copied or removed:
+            print(f"[*] Đã đồng bộ {copied} file PDF mới/cập nhật, xóa {removed} file cũ từ {src_dir}")
     else:
         print(f"[!] Cảnh báo: Không tìm thấy thư mục nguồn PDF {src_dir}, dùng PDF cục bộ nếu có.")
 

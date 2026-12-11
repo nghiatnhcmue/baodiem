@@ -5,6 +5,8 @@
 
 import indexHtml from "./index.html";
 
+const PDF_VERSION = "20261211-2";
+
 function normalizeVn(str) {
   if (!str) return "";
   return String(str)
@@ -315,7 +317,7 @@ export default {
 
         const scores = (subRows || []).map((r) => ({
           ...r,
-          pdf_url: r.pdf_key ? `/api/pdf/${r.pdf_key}` : null,
+          pdf_url: r.pdf_key ? `/api/pdf/${r.pdf_key}?v=${PDF_VERSION}` : null,
         }));
 
         return jsonResponse({ success: true, student: studentRow, scores }, 200);
@@ -358,7 +360,7 @@ export default {
         headers.set("Content-Type", "application/pdf");
         const fileName = pdfKey.split("/").pop();
         headers.set("Content-Disposition", `inline; filename="${fileName}"`);
-        headers.set("Cache-Control", "public, max-age=86400");
+        headers.set("Cache-Control", "public, max-age=60, must-revalidate");
         headers.set("Access-Control-Allow-Origin", "*");
 
         return new Response(object.body, { status: 200, headers });

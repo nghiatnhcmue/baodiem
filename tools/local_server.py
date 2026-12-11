@@ -357,7 +357,7 @@ class BaoDiemRequestHandler(SimpleHTTPRequestHandler):
             self.send_header("Content-Type", "application/pdf")
             self.send_header("Content-Length", str(file_size))
             self.send_header("Content-Disposition", f'inline; filename="{file_path.name}"')
-            self.send_header("Cache-Control", "public, max-age=86400")
+            self.send_header("Cache-Control", "public, max-age=60, must-revalidate")
             self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
 
