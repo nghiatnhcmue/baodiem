@@ -294,10 +294,32 @@ def query_student_scores(data):
     ).fetchall()
     conn.close()
 
+    PDF_VERSION = "20261211-3"
+
+    def get_exam_resource_urls(exam_code):
+        code = str(exam_code or "").strip()
+        if re.match(r"^100[1-4]$", code):
+            return {
+                "exam_pdf_url": f"/api/pdf/DE_THI/Khoi10/De_Thi_CK1_Tin_10_De02_Ma_{code}.pdf?v={PDF_VERSION}",
+                "answer_pdf_url": f"/api/pdf/DE_THI/Khoi10/Dap_An_CK1_Tin_10_De02_4Ma.pdf?v={PDF_VERSION}",
+            }
+        if re.match(r"^110[1-4]$", code):
+            return {
+                "exam_pdf_url": f"/api/pdf/DE_THI/Khoi11/De_Thi_CK1_Tin_11_De01_Ma_{code}.pdf?v={PDF_VERSION}",
+                "answer_pdf_url": f"/api/pdf/DE_THI/Khoi11/Dap_An_CK1_Tin_11_De01_4Ma.pdf?v={PDF_VERSION}",
+            }
+        if re.match(r"^120[1-4]$", code):
+            return {
+                "exam_pdf_url": f"/api/pdf/DE_THI/Khoi12/De_Thi_CK1_Tin_12_De01_Ma_{code}.pdf?v={PDF_VERSION}",
+                "answer_pdf_url": f"/api/pdf/DE_THI/Khoi12/Dap_An_CK1_Tin_12_De01_4Ma.pdf?v={PDF_VERSION}",
+            }
+        return {"exam_pdf_url": None, "answer_pdf_url": None}
+
     scores = []
     for r in sub_rows:
         item = dict(r)
-        item["pdf_url"] = f"/api/pdf/{item['pdf_key']}" if item.get("pdf_key") else None
+        item["pdf_url"] = f"/api/pdf/{item['pdf_key']}?v={PDF_VERSION}" if item.get("pdf_key") else None
+        item.update(get_exam_resource_urls(item.get("exam_code")))
         scores.append(item)
 
     return {"success": True, "student": student_data, "scores": scores}

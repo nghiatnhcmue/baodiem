@@ -83,6 +83,12 @@ def main():
         help="Tên R2 Bucket (mặc định: bao-diem-emasi-pdf)",
     )
     parser.add_argument("--workers", type=int, default=8, help="Số luồng tải song song")
+    parser.add_argument(
+        "--dirs",
+        nargs="+",
+        default=["PDF_TUNG_BAI", "DE_THI"],
+        help="Các thư mục chứa PDF cần upload (mặc định: PDF_TUNG_BAI DE_THI)",
+    )
     args = parser.parse_args()
 
     account_id = args.account_id.strip()
@@ -97,22 +103,22 @@ def main():
     token = get_wrangler_token()
     print("[+] Xác thực thành công.")
 
-    pdf_dir = BASE_DIR / "PDF_TUNG_BAI"
-    if not pdf_dir.exists():
-        print(f"[!] Không tìm thấy thư mục {pdf_dir}. Hãy chạy 'python tools/sync_and_upload.py' trước.")
-        sys.exit(1)
-
     pdf_files = []
     total_bytes = 0
-    for p in sorted(pdf_dir.rglob("*.pdf")):
-        rel = p.relative_to(BASE_DIR).as_posix()
-        size = p.stat().st_size
-        pdf_files.append((rel, p, size))
-        total_bytes += size
+    for d in args.dirs:
+        pdf_dir = BASE_DIR / d
+        if not pdf_dir.exists():
+            print(f"[!] Bỏ qua thư mục không tồn tại: {pdf_dir}")
+            continue
+        for p in sorted(pdf_dir.rglob("*.pdf")):
+            rel = p.relative_to(BASE_DIR).as_posix()
+            size = p.stat().st_size
+            pdf_files.append((rel, p, size))
+            total_bytes += size
 
     total_count = len(pdf_files)
     if total_count == 0:
-        print("[!] Không tìm thấy file PDF nào trong PDF_TUNG_BAI/.")
+        print(f"[!] Không tìm thấy file PDF nào trong {args.dirs}.")
         sys.exit(1)
 
     print(f"[*] Tìm thấy {total_count} file PDF ({total_bytes / (1024 * 1024):.2f} MB)")

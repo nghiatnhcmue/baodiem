@@ -237,7 +237,7 @@
           <button
             v-for="sub in scoreList"
             :key="sub.id"
-            @click="selectedSubjectId = sub.subject_id"
+            @click="selectedSubjectId = sub.subject_id; activePdfTab = 'submission'"
             class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-sm"
             :class="selectedSubjectId === sub.subject_id
               ? 'bg-blue-600 text-white shadow-blue-500/30'
@@ -341,57 +341,96 @@
             </div>
           </div>
 
-          <!-- KHUNG XEM BÀI THI PDF ĐÃ CHẤM -->
+          <!-- KHUNG XEM BÀI THI / ĐỀ THI / ĐÁP ÁN PDF -->
           <div class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/90 overflow-hidden">
-            <div class="bg-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-xl shrink-0">📄</span>
-                <div class="min-w-0">
-                  <h4 class="font-bold text-slate-900 text-sm sm:text-base truncate">File Bài Thi Đã Chấm (Bản Quét)</h4>
-                  <p class="text-[11px] sm:text-xs text-slate-500 truncate">Xem trực tiếp các câu đúng/sai được chấm trên bài làm</p>
+            <div class="bg-slate-100 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 space-y-3">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-xl shrink-0">📄</span>
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base truncate">{{ activePdfTitle }}</h4>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Xem bài làm đã chấm, đề thi theo mã đề và đáp án chi tiết để đối chiếu</p>
+                  </div>
+                </div>
+
+                <!-- NÚT THAO TÁC VỚI PDF -->
+                <div v-if="activePdfUrl" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    @click="isFullscreenPdf = true"
+                    class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    title="Phóng to toàn màn hình"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                    <span class="whitespace-nowrap">Toàn màn hình</span>
+                  </button>
+                  <a
+                    :href="activePdfUrl"
+                    target="_blank"
+                    class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+                    title="Mở tab mới"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    <span class="whitespace-nowrap">Mở tab mới</span>
+                  </a>
+                  <a
+                    :href="activePdfUrl"
+                    :download="activePdfDownloadName"
+                    class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+                    title="Tải file PDF"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span class="whitespace-nowrap">Tải PDF</span>
+                  </a>
                 </div>
               </div>
 
-              <!-- NÚT THAO TÁC VỚI PDF -->
-              <div v-if="currentScore.pdf_url" class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <!-- THANH CHUYỂN TAB XEM PDF: BÀI LÀM / ĐỀ THI / ĐÁP ÁN -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button
                   type="button"
-                  @click="isFullscreenPdf = true"
-                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                  title="Phóng to toàn màn hình bài thi"
+                  @click="activePdfTab = 'submission'"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  :class="activePdfTab === 'submission'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'"
                 >
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-                  <span class="whitespace-nowrap">Toàn màn hình</span>
+                  <span>📄 Bài làm đã chấm</span>
                 </button>
-                <a
-                  :href="currentScore.pdf_url"
-                  target="_blank"
-                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
-                  title="Mở tab mới"
+                <button
+                  v-if="currentScore.exam_pdf_url"
+                  type="button"
+                  @click="activePdfTab = 'exam'"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  :class="activePdfTab === 'exam'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'"
                 >
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                  <span class="whitespace-nowrap">Mở tab mới</span>
-                </a>
-                <a
-                  :href="currentScore.pdf_url"
-                  :download="`BaiThi_${currentScore.subject_code}_${studentData.student_id}.pdf`"
-                  class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
-                  title="Tải file PDF bài thi"
+                  <span>📝 Đề thi (Mã {{ currentScore.exam_code }})</span>
+                </button>
+                <button
+                  v-if="currentScore.answer_pdf_url"
+                  type="button"
+                  @click="activePdfTab = 'answer'"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                  :class="activePdfTab === 'answer'
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'"
                 >
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                  <span class="whitespace-nowrap">Tải PDF</span>
-                </a>
+                  <span>✅ Đáp án &amp; Giải thích</span>
+                </button>
               </div>
             </div>
 
             <!-- NỘI DUNG PDF HOẶC THÔNG BÁO -->
             <div class="p-3 sm:p-6 bg-slate-200/50">
-              <div v-if="currentScore.pdf_url" class="w-full">
+              <div v-if="activePdfUrl" class="w-full">
                 <div class="rounded-xl sm:rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-white">
                   <iframe
-                    :src="currentScore.pdf_url"
+                    :key="activePdfUrl"
+                    :src="activePdfUrl"
                     class="w-full h-[55vh] min-h-[440px] sm:h-[70vh] sm:min-h-[650px] lg:h-[78vh] lg:min-h-[720px] border-none"
-                    title="Bài thi học sinh"
+                    :title="activePdfTitle"
                   ></iframe>
                 </div>
 
@@ -402,10 +441,10 @@
                     @click="isFullscreenPdf = true"
                     class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>🔍</span> Phóng to toàn màn hình bài thi
+                    <span>🔍</span> Phóng to toàn màn hình
                   </button>
                   <a
-                    :href="currentScore.pdf_url"
+                    :href="activePdfUrl"
                     target="_blank"
                     class="w-full py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs shadow-sm flex items-center justify-center gap-2"
                   >
@@ -419,9 +458,9 @@
                 <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-slate-200 text-slate-400 mx-auto flex items-center justify-center text-2xl sm:text-3xl mb-3">
                   📂
                 </div>
-                <h5 class="text-base font-bold text-slate-700">Chưa có file bài thi trực tuyến</h5>
+                <h5 class="text-base font-bold text-slate-700">Chưa có file tài liệu trực tuyến</h5>
                 <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                  Học sinh có thể thuộc diện vắng thi hoặc bài làm đang trong quá trình xử lý lưu trữ.
+                  Học sinh có thể thuộc diện vắng thi hoặc tài liệu đang trong quá trình cập nhật.
                 </p>
               </div>
             </div>
@@ -432,20 +471,20 @@
 
     </main>
 
-    <!-- MODAL XEM TOÀN MÀN HÌNH BÀI THI PDF -->
-    <div v-if="isFullscreenPdf && currentScore && currentScore.pdf_url"
+    <!-- MODAL XEM TOÀN MÀN HÌNH PDF -->
+    <div v-if="isFullscreenPdf && currentScore && activePdfUrl"
          class="fixed inset-0 z-50 bg-black/90 flex flex-col animate-fade-in backdrop-blur-sm">
       <div class="bg-slate-900/95 text-white px-4 py-3 flex items-center justify-between border-b border-slate-800 gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="text-xl shrink-0">📄</span>
           <div class="min-w-0">
-            <h4 class="font-bold text-sm sm:text-base truncate">{{ studentData.full_name }} • {{ currentScore.subject_name }}</h4>
-            <p class="text-xs text-slate-400 truncate">Lớp: {{ studentData.class_name }} | Điểm: {{ currentScore.total_score }}đ</p>
+            <h4 class="font-bold text-sm sm:text-base truncate">{{ studentData.full_name }} • {{ activePdfTitle }}</h4>
+            <p class="text-xs text-slate-400 truncate">Lớp: {{ studentData.class_name }} | Mã đề: {{ currentScore.exam_code }} | Điểm: {{ currentScore.total_score }}đ</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <a
-            :href="currentScore.pdf_url"
+            :href="activePdfUrl"
             target="_blank"
             class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-all"
             title="Mở trong tab mới"
@@ -454,10 +493,10 @@
             <span class="hidden sm:inline">Mở tab mới</span>
           </a>
           <a
-            :href="currentScore.pdf_url"
-            :download="`BaiThi_${currentScore.subject_code}_${studentData.student_id}.pdf`"
+            :href="activePdfUrl"
+            :download="activePdfDownloadName"
             class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white flex items-center gap-1.5 transition-all"
-            title="Tải bài thi"
+            title="Tải PDF"
           >
             <svg class="w-4 h-4 fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
             <span class="hidden sm:inline">Tải PDF</span>
@@ -473,9 +512,10 @@
       </div>
       <div class="flex-grow w-full h-[calc(100vh-56px)] bg-slate-800 overflow-hidden">
         <iframe
-          :src="currentScore.pdf_url"
+          :key="activePdfUrl"
+          :src="activePdfUrl"
           class="w-full h-full border-none"
-          title="Toàn màn hình bài thi"
+          :title="activePdfTitle"
         ></iframe>
       </div>
     </div>
@@ -501,6 +541,7 @@
         });
 
         const isFullscreenPdf = ref(false);
+        const activePdfTab = ref('submission');
         const isLoading = ref(false);
         const errorMessage = ref('');
         const studentData = ref(null);
@@ -542,6 +583,7 @@
 
             studentData.value = data.student;
             scoreList.value = data.scores || [];
+            activePdfTab.value = 'submission';
 
             if (scoreList.value.length > 0) {
               selectedSubjectId.value = scoreList.value[0].subject_id;
@@ -563,10 +605,44 @@
           return currentScore.value && currentScore.value.part3_score !== null && currentScore.value.part3_score !== undefined;
         });
 
+        const activePdfUrl = computed(() => {
+          if (!currentScore.value) return null;
+          if (activePdfTab.value === 'exam' && currentScore.value.exam_pdf_url) {
+            return currentScore.value.exam_pdf_url;
+          }
+          if (activePdfTab.value === 'answer' && currentScore.value.answer_pdf_url) {
+            return currentScore.value.answer_pdf_url;
+          }
+          return currentScore.value.pdf_url;
+        });
+
+        const activePdfTitle = computed(() => {
+          if (!currentScore.value) return 'Tài liệu PDF';
+          if (activePdfTab.value === 'exam') {
+            return `Đề Thi Mã ${currentScore.value.exam_code || ''}`.trim();
+          }
+          if (activePdfTab.value === 'answer') {
+            return `Đáp Án & Giải Thích Khối ${studentData.value?.grade || ''}`.trim();
+          }
+          return 'Bài Làm Đã Chấm';
+        });
+
+        const activePdfDownloadName = computed(() => {
+          const subj = currentScore.value?.subject_code || 'TIN';
+          if (activePdfTab.value === 'exam') {
+            return `DeThi_${subj}_Ma${currentScore.value?.exam_code || ''}.pdf`;
+          }
+          if (activePdfTab.value === 'answer') {
+            return `DapAn_${subj}_Khoi${studentData.value?.grade || ''}.pdf`;
+          }
+          return `BaiThi_${subj}_${studentData.value?.student_id || 'HS'}.pdf`;
+        });
+
         const resetLookup = () => {
           studentData.value = null;
           scoreList.value = [];
           selectedSubjectId.value = null;
+          activePdfTab.value = 'submission';
           errorMessage.value = '';
           form.value.name = '';
           isFullscreenPdf.value = false;
@@ -630,6 +706,7 @@
         return {
           form,
           isFullscreenPdf,
+          activePdfTab,
           isLoading,
           errorMessage,
           studentData,
@@ -637,6 +714,9 @@
           selectedSubjectId,
           currentScore,
           hasPart3,
+          activePdfUrl,
+          activePdfTitle,
+          activePdfDownloadName,
           handleLookup,
           resetLookup,
           getInitials,

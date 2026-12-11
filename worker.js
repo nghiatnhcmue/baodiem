@@ -5,7 +5,30 @@
 
 import indexHtml from "./index.html";
 
-const PDF_VERSION = "20261211-2";
+const PDF_VERSION = "20261211-3";
+
+function getExamResourceUrls(examCode, pdfVersion = PDF_VERSION) {
+  const code = String(examCode || "").trim();
+  if (/^100[1-4]$/.test(code)) {
+    return {
+      exam_pdf_url: `/api/pdf/DE_THI/Khoi10/De_Thi_CK1_Tin_10_De02_Ma_${code}.pdf?v=${pdfVersion}`,
+      answer_pdf_url: `/api/pdf/DE_THI/Khoi10/Dap_An_CK1_Tin_10_De02_4Ma.pdf?v=${pdfVersion}`,
+    };
+  }
+  if (/^110[1-4]$/.test(code)) {
+    return {
+      exam_pdf_url: `/api/pdf/DE_THI/Khoi11/De_Thi_CK1_Tin_11_De01_Ma_${code}.pdf?v=${pdfVersion}`,
+      answer_pdf_url: `/api/pdf/DE_THI/Khoi11/Dap_An_CK1_Tin_11_De01_4Ma.pdf?v=${pdfVersion}`,
+    };
+  }
+  if (/^120[1-4]$/.test(code)) {
+    return {
+      exam_pdf_url: `/api/pdf/DE_THI/Khoi12/De_Thi_CK1_Tin_12_De01_Ma_${code}.pdf?v=${pdfVersion}`,
+      answer_pdf_url: `/api/pdf/DE_THI/Khoi12/Dap_An_CK1_Tin_12_De01_4Ma.pdf?v=${pdfVersion}`,
+    };
+  }
+  return { exam_pdf_url: null, answer_pdf_url: null };
+}
 
 function normalizeVn(str) {
   if (!str) return "";
@@ -318,6 +341,7 @@ export default {
         const scores = (subRows || []).map((r) => ({
           ...r,
           pdf_url: r.pdf_key ? `/api/pdf/${r.pdf_key}?v=${PDF_VERSION}` : null,
+          ...getExamResourceUrls(r.exam_code),
         }));
 
         return jsonResponse({ success: true, student: studentRow, scores }, 200);

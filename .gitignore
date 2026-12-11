@@ -22,5 +22,6 @@ data/*.sqlite-wal
 # Lưu ý: Toàn bộ file PDF được lưu trữ và phục vụ qua Cloudflare R2
 # Không commit file PDF vào Git để giữ repo nhẹ.
 PDF_TUNG_BAI/
+DE_THI/
 *.pdf
 !sample*.pdf
